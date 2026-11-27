@@ -1,6 +1,17 @@
+import java.io.StringReader
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+// La URL de la API se puede cambiar en local.properties (no se sube a git) con la línea:
+//   linde.apiUrl=http://localhost:5080/api/
+// Si no está, se usa la del emulador.
+val apiUrl: String = providers.fileContents(rootProject.layout.projectDirectory.file("local.properties"))
+    .asText.orNull
+    ?.let { texto -> Properties().apply { load(StringReader(texto)) }.getProperty("linde.apiUrl") }
+    ?: "http://10.0.2.2:5080/api/"
 
 android {
     namespace = "josue.com.bo.linde"
@@ -17,9 +28,11 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // URL base de la API en un solo lugar.
-        // Emulador: http://10.0.2.2:5080/api/  ·  Celular real: http://<IP-de-la-PC>:5080/api/ (mismo Wi-Fi).
-        buildConfigField("String", "API_URL", "\"http://10.0.2.2:5080/api/\"")
+        // URL base de la API en un solo lugar (ver apiUrl arriba).
+        // Emulador: http://10.0.2.2:5080/api/
+        // Celular por USB (con "adb reverse tcp:5080 tcp:5080"): http://localhost:5080/api/
+        // Celular por Wi-Fi: http://<IP-de-la-PC>:5080/api/
+        buildConfigField("String", "API_URL", "\"$apiUrl\"")
     }
 
     buildFeatures {
