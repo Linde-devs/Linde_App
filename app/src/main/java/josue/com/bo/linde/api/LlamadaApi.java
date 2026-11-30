@@ -59,6 +59,8 @@ public abstract class LlamadaApi<T> implements Callback<T> {
     @Override
     public final void onFailure(@NonNull Call<T> llamada, @NonNull Throwable t) {
         if (llamada.isCanceled() || !viva()) return;
+        // Deja la causa real en Logcat (filtrar por "LINDE") para saber por qué no hubo conexión.
+        android.util.Log.w("LINDE", "Sin conexión con " + llamada.request().url(), t);
         ponerEsperando(false);
         error(ErrorApi.sinConexion());
     }
