@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/predios_menu_salir"
+        android:icon="@drawable/ic_cerrar_sesion"
         android:title="@string/predios_salir"
-        app:showAsAction="never" />
+        app:showAsAction="always" />
 </menu>
